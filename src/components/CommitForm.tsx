@@ -57,9 +57,10 @@ export function CommitForm({ onSubmit }: CommitFormProps) {
             type="text"
             value={decision}
             onChange={(e) => setDecision(e.target.value)}
-            placeholder="What did you decide?"
+            placeholder="Ship without billing or wait 2 weeks"
             className="input-base"
             autoComplete="off"
+            autoFocus
           />
         </div>
         <div>
@@ -74,7 +75,7 @@ export function CommitForm({ onSubmit }: CommitFormProps) {
             type="text"
             value={prediction}
             onChange={(e) => setPrediction(e.target.value)}
-            placeholder="What do you predict will happen?"
+            placeholder="No one will notice for a month"
             className="input-base"
             autoComplete="off"
           />

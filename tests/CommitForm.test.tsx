@@ -12,13 +12,13 @@ describe('CommitForm', () => {
 
   it('renders the decision input field', () => {
     render(<CommitForm onSubmit={mockOnSubmit} />);
-    const input = screen.getByPlaceholderText(/what did you decide/i);
+    const input = screen.getByPlaceholderText(/ship without billing/i);
     expect(input).toBeInTheDocument();
   });
 
   it('renders the prediction input field', () => {
     render(<CommitForm onSubmit={mockOnSubmit} />);
-    const input = screen.getByPlaceholderText(/what do you predict/i);
+    const input = screen.getByPlaceholderText(/no one will notice/i);
     expect(input).toBeInTheDocument();
   });
 
@@ -38,8 +38,8 @@ describe('CommitForm', () => {
     const user = userEvent.setup();
     render(<CommitForm onSubmit={mockOnSubmit} />);
 
-    await user.type(screen.getByPlaceholderText(/what did you decide/i), 'Hire the senior engineer');
-    await user.type(screen.getByPlaceholderText(/what do you predict/i), 'They will ship within 2 weeks');
+    await user.type(screen.getByPlaceholderText(/ship without billing/i), 'Hire the senior engineer');
+    await user.type(screen.getByPlaceholderText(/no one will notice/i), 'They will ship within 2 weeks');
     await user.click(screen.getByLabelText('Confidence 4'));
     await user.click(screen.getByRole('button', { name: /commit/i }));
 
@@ -54,8 +54,8 @@ describe('CommitForm', () => {
     const user = userEvent.setup();
     render(<CommitForm onSubmit={mockOnSubmit} />);
 
-    const decisionInput = screen.getByPlaceholderText(/what did you decide/i);
-    const predictionInput = screen.getByPlaceholderText(/what do you predict/i);
+    const decisionInput = screen.getByPlaceholderText(/ship without billing/i);
+    const predictionInput = screen.getByPlaceholderText(/no one will notice/i);
 
     await user.type(decisionInput, 'Pivot to B2B');
     await user.type(predictionInput, 'Revenue will double');
@@ -70,7 +70,7 @@ describe('CommitForm', () => {
     const user = userEvent.setup();
     render(<CommitForm onSubmit={mockOnSubmit} />);
 
-    await user.type(screen.getByPlaceholderText(/what do you predict/i), 'Revenue will grow');
+    await user.type(screen.getByPlaceholderText(/no one will notice/i), 'Revenue will grow');
     await user.click(screen.getByRole('button', { name: /commit/i }));
 
     expect(mockOnSubmit).not.toHaveBeenCalled();
@@ -80,7 +80,7 @@ describe('CommitForm', () => {
     const user = userEvent.setup();
     render(<CommitForm onSubmit={mockOnSubmit} />);
 
-    await user.type(screen.getByPlaceholderText(/what did you decide/i), 'Raise prices');
+    await user.type(screen.getByPlaceholderText(/ship without billing/i), 'Raise prices');
     await user.click(screen.getByRole('button', { name: /commit/i }));
 
     expect(mockOnSubmit).not.toHaveBeenCalled();
@@ -90,8 +90,8 @@ describe('CommitForm', () => {
     const user = userEvent.setup();
     render(<CommitForm onSubmit={mockOnSubmit} />);
 
-    await user.type(screen.getByPlaceholderText(/what did you decide/i), 'Launch feature');
-    await user.type(screen.getByPlaceholderText(/what do you predict/i), 'Users will love it');
+    await user.type(screen.getByPlaceholderText(/ship without billing/i), 'Launch feature');
+    await user.type(screen.getByPlaceholderText(/no one will notice/i), 'Users will love it');
     await user.click(screen.getByRole('button', { name: /commit/i }));
 
     expect(mockOnSubmit).toHaveBeenCalledWith(
